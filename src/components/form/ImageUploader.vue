@@ -7,9 +7,25 @@ import { onUnmounted, ref } from 'vue';
 type UploadStatus = 'empty' | 'loading' | 'success' | 'fail'
 const state = ref<UploadStatus>('empty')
 const inputRef = ref<HTMLInputElement | null>(null);
-const urlModel = defineModel<string>()
 const previewUrl = ref<string>('')
 const progress = ref(0)
+
+/**
+ * 使用 defineModel 的 getter/setter 实现双向绑定
+ * 当外部传入空值时，自动重置组件内部状态
+ */
+const urlModel = defineModel<string>({
+  set(value) {
+    if (!value) {
+      if (previewUrl.value) {
+        URL.revokeObjectURL(previewUrl.value)
+        previewUrl.value = ''
+      }
+      state.value = 'empty'
+    }
+    return value
+  },
+})
 
 // 绑定点击事件
 const handleClick = () => {
@@ -68,12 +84,29 @@ const handleDelete = (e: MouseEvent) => {
 
 onUnmounted(() => {
   if (previewUrl.value) {
-    URL.revokeObjectURL(previewUrl.value) // 释放旧的URL
+    URL.revokeObjectURL(previewUrl.value)
   }
   previewUrl.value = ''
   if (state.value === 'loading') {
     state.value = 'empty'
   }
+})
+
+/**
+ * 对外暴露的方法：重置上传组件
+ * 用于父组件通过 ref 调用，确保状态完全重置
+ */
+const reset = () => {
+  if (previewUrl.value) {
+    URL.revokeObjectURL(previewUrl.value)
+  }
+  urlModel.value = ''
+  previewUrl.value = ''
+  state.value = 'empty'
+}
+
+defineExpose({
+  reset,
 })
 </script>
 

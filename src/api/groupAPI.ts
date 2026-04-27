@@ -8,7 +8,7 @@ import type { GroupListItem, GroupCreateRequest, GroupDetail } from '@/types/gro
  * @returns 小圈ID
  */
 export function createGroup(data: GroupCreateRequest): Promise<number> {
-  return request.post('/group/create', data)
+  return request.post('/groups/create', data)
 }
 
 /**

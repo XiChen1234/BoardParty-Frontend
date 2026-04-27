@@ -5,6 +5,7 @@ import Rank from '../views/tabView/RankView.vue'
 import Group from '../views/tabView/GroupView.vue'
 import Profile from '../views/tabView/ProfileView.vue'
 import GroupDetailView from '../views/group/GroupDetailView.vue'
+import GroupCreateView from '../views/group/GroupCreatView.vue'
 import PunishmentView from '../views/PunishmentView.vue'
 import LoginView from '../views/LoginView.vue'
 
@@ -17,11 +18,11 @@ const router = createRouter({
       path: '/',
       redirect: '/list',
     },
-    // 以下是tab页面
     {
       path: '/',
       component: Layout,
       children: [
+        // 以下是tab页面
         {
           path: 'list',
           name: 'list',
@@ -58,6 +59,12 @@ const router = createRouter({
           name: 'group-detail',
           component: GroupDetailView,
           meta: { title: '小圈详情' },
+        },
+        {
+          path: 'group/create',
+          name: 'group-create',
+          component: GroupCreateView,
+          meta: { title: '创建小圈' },
         },
       ],
     },
