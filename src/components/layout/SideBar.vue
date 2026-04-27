@@ -27,14 +27,14 @@ const handleClick = () => {
 .toggle-btn {
   width: 56px;
   height: 56px;
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--blue-500) 100%);
+  background: var(--gradient-primary);
   border-radius: 50%;
   border: none;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(58, 95, 122, 0.4);
+  box-shadow: var(--shadow-primary);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -47,12 +47,12 @@ const handleClick = () => {
 }
 
 .toggle-btn:focus-visible {
-  outline: 2px solid var(--color-focus-ring);
+  outline: 2px solid var(--semantic-focus-ring);
   outline-offset: 2px;
 }
 
 .toggle-btn .iconfont {
   font-size: 28px;
-  color: #ffffff;
+  color: var(--semantic-text-inverse);
 }
 </style>

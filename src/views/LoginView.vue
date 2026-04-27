@@ -113,7 +113,7 @@ function validateForm(): boolean {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--color-bg);
+  background: var(--semantic-bg);
   padding: 20px;
 }
 
@@ -123,11 +123,11 @@ function validateForm(): boolean {
 }
 
 .login-card {
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
+  background: var(--semantic-bg-card);
+  border: 1px solid var(--semantic-border);
   border-radius: var(--card-radius);
   padding: 48px 40px;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-md);
 }
 
 .login-header {
@@ -138,13 +138,13 @@ function validateForm(): boolean {
 .login-title {
   font-size: 28px;
   font-weight: 600;
-  color: var(--color-text-primary);
+  color: var(--semantic-text-primary);
   margin: 0 0 8px 0;
 }
 
 .login-subtitle {
   font-size: 14px;
-  color: var(--color-text-secondary);
+  color: var(--semantic-text-secondary);
   margin: 0;
 }
 
@@ -162,14 +162,14 @@ function validateForm(): boolean {
 }
 
 .link-forgot {
-  color: var(--color-primary);
+  color: var(--semantic-primary);
   text-decoration: none;
   font-size: 14px;
   transition: color 0.2s ease;
 }
 
 .link-forgot:hover {
-  color: var(--color-primary-hover);
+  color: var(--semantic-primary-hover);
   text-decoration: underline;
 }
 
@@ -180,16 +180,16 @@ function validateForm(): boolean {
   gap: 6px;
   margin-top: 24px;
   padding-top: 24px;
-  border-top: 1px solid var(--color-border-soft);
+  border-top: 1px solid var(--semantic-border-soft);
 }
 
 .footer-text {
   font-size: 14px;
-  color: var(--color-text-secondary);
+  color: var(--semantic-text-secondary);
 }
 
 .link-register {
-  color: var(--color-primary);
+  color: var(--semantic-primary);
   font-size: 14px;
   font-weight: 500;
   text-decoration: none;
@@ -197,7 +197,7 @@ function validateForm(): boolean {
 }
 
 .link-register:hover {
-  color: var(--color-primary-hover);
+  color: var(--semantic-primary-hover);
   text-decoration: underline;
 }
 </style>

@@ -25,22 +25,22 @@ defineProps<{
   background-color: var(--card-bg);
   padding: 24px 32px;
   border-radius: var(--card-radius);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-md);
   z-index: 100;
 }
 
 .content-loading__spinner {
   width: 32px;
   height: 32px;
-  border: 3px solid var(--color-border);
-  border-top-color: var(--color-primary);
+  border: 3px solid var(--semantic-border);
+  border-top-color: var(--semantic-primary);
   border-radius: 50%;
   animation: content-spin 0.8s linear infinite;
 }
 
 .content-loading__text {
   font-size: 14px;
-  color: var(--color-text-secondary);
+  color: var(--semantic-text-secondary);
 }
 
 @keyframes content-spin {

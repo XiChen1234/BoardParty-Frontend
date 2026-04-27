@@ -48,12 +48,12 @@ const goBack = () => {
 <style scoped>
 .nav-bar {
   height: 60px;
-  background-color: var(--color-bg-card);
+  background-color: var(--semantic-bg-card);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0 16px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-sm);
   z-index: 100;
   padding-top: env(safe-area-inset-top);
   position: relative;
@@ -72,12 +72,12 @@ const goBack = () => {
 
 .nav-back .iconfont {
   font-size: 18px;
-  color: var(--color-text-primary);
+  color: var(--semantic-text-primary);
 }
 
 .nav-title {
   font-size: 18px;
   font-weight: 500;
-  color: var(--color-text-primary);
+  color: var(--semantic-text-primary);
 }
 </style>

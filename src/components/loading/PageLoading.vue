@@ -23,7 +23,7 @@ defineProps<{
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: var(--shadow-color-overlay);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -38,21 +38,21 @@ defineProps<{
   background-color: var(--card-bg);
   padding: 32px 48px;
   border-radius: var(--card-radius);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-overlay);
 }
 
 .page-loading-spinner {
   width: 40px;
   height: 40px;
-  border: 3px solid var(--color-border);
-  border-top-color: var(--color-primary);
+  border: 3px solid var(--semantic-border);
+  border-top-color: var(--semantic-primary);
   border-radius: 50%;
   animation: page-spin 0.8s linear infinite;
 }
 
 .page-loading-text {
   font-size: 14px;
-  color: var(--color-text-secondary);
+  color: var(--semantic-text-secondary);
 }
 
 @keyframes page-spin {

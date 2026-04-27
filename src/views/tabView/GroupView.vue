@@ -108,7 +108,7 @@ onMounted(() => {
   flex-direction: column;
   height: 100%;
   padding: 16px;
-  background-color: var(--color-bg-page);
+  background-color: var(--semantic-bg-page);
   overflow: hidden;
 }
 
@@ -119,18 +119,18 @@ onMounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: var(--color-bg-page);
+  background-color: var(--semantic-bg-page);
 }
 
 .page-title {
   font-size: 20px;
   font-weight: 600;
-  color: var(--color-text-primary);
+  color: var(--semantic-text-primary);
 }
 
 .group-add {
   font-size: 24px;
-  color: var(--color-primary);
+  color: var(--semantic-primary);
   cursor: pointer;
 }
 
@@ -140,7 +140,7 @@ onMounted(() => {
   display: flex;
   gap: 8px;
   margin-bottom: 8px;
-  background-color: var(--color-bg-card);
+  background-color: var(--semantic-bg-card);
   border-radius: var(--card-radius);
   padding: 4px;
 }
@@ -152,19 +152,19 @@ onMounted(() => {
   background: none;
   font-size: 14px;
   font-weight: 500;
-  color: var(--color-text-secondary);
+  color: var(--semantic-text-secondary);
   cursor: pointer;
   border-radius: 8px;
   transition: all 0.2s;
 }
 
 .filter-tab:hover {
-  color: var(--color-text-primary);
+  color: var(--semantic-text-primary);
 }
 
 .filter-tab.active {
-  background-color: var(--color-primary);
-  color: var(--color-text-inverse);
+  background-color: var(--semantic-primary);
+  color: var(--semantic-text-inverse);
 }
 
 .group-content {
@@ -183,17 +183,17 @@ onMounted(() => {
   justify-content: center;
   padding: 48px 16px;
   gap: 12px;
-  color: var(--color-text-tertiary);
+  color: var(--semantic-text-tertiary);
   font-size: 14px;
 }
 
 .retry-btn {
   padding: 8px 16px;
-  background-color: var(--color-primary);
+  background-color: var(--semantic-primary);
   border: none;
   border-radius: 16px;
   font-size: 14px;
-  color: var(--color-text-inverse);
+  color: var(--semantic-text-inverse);
   cursor: pointer;
 }
 
@@ -204,7 +204,7 @@ onMounted(() => {
   justify-content: center;
   padding: 48px 16px;
   gap: 12px;
-  color: var(--color-text-tertiary);
+  color: var(--semantic-text-tertiary);
   font-size: 14px;
 }
 
@@ -213,11 +213,11 @@ onMounted(() => {
   align-items: center;
   gap: 4px;
   padding: 8px 16px;
-  background-color: var(--color-primary);
+  background-color: var(--semantic-primary);
   border: none;
   border-radius: 16px;
   font-size: 14px;
-  color: var(--color-text-inverse);
+  color: var(--semantic-text-inverse);
   cursor: pointer;
 }
 
@@ -254,14 +254,14 @@ onMounted(() => {
 .back-btn {
   width: 56px;
   height: 56px;
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--blue-500) 100%);
+  background: var(--gradient-primary);
   border-radius: 50%;
   border: none;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 4px 16px rgba(58, 95, 122, 0.4);
+  box-shadow: var(--shadow-primary);
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -271,7 +271,7 @@ onMounted(() => {
 
 .back-btn .iconfont {
   font-size: 28px;
-  color: var(--color-text-inverse);
+  color: var(--semantic-text-inverse);
   transform: rotate(90deg);
 }
 </style>

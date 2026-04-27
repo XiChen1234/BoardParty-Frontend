@@ -185,14 +185,14 @@ const tryAgain = () => {
   justify-content: center;
   align-items: center;
   border-radius: var(--card-radius);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  box-shadow: var(--shadow-lg);
   backface-visibility: hidden;
   -webkit-tap-highlight-color: transparent;
 }
 
 .card-front {
-  background: linear-gradient(135deg, var(--blue-500), var(--blue-1000));
-  color: var(--color-text-inverse);
+  background: var(--gradient-card-front);
+  color: var(--semantic-text-inverse);
   font-size: 18px;
   font-weight: 600;
   cursor: pointer;
@@ -230,7 +230,7 @@ const tryAgain = () => {
   justify-content: center;
   width: 80px;
   height: 80px;
-  background: var(--color-bg-soft);
+  background: var(--semantic-bg-soft);
   border-radius: 50%;
 }
 
@@ -244,7 +244,7 @@ const tryAgain = () => {
 
 .loading-text {
   font-size: 14px;
-  color: var(--color-text-tertiary);
+  color: var(--semantic-text-tertiary);
 }
 
 .info-wrapper {
@@ -258,14 +258,14 @@ const tryAgain = () => {
 .name {
   font-size: 20px;
   font-weight: 700;
-  color: var(--color-text-primary);
+  color: var(--semantic-text-primary);
   margin: 0;
   line-height: 1.3;
 }
 
 .content {
   font-size: 14px;
-  color: var(--color-text-secondary);
+  color: var(--semantic-text-secondary);
   line-height: 1.5;
   margin: 0;
   padding: 0 8px;
@@ -294,29 +294,42 @@ const tryAgain = () => {
 }
 
 .btn-primary {
-  background: var(--color-accent);
-  color: var(--color-text-inverse);
-  box-shadow: 0 4px 12px rgba(58, 95, 122, 0.3);
+  background: var(--semantic-accent);
+  color: var(--semantic-text-inverse);
+  box-shadow: var(--shadow-primary-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 .btn-primary:active {
   transform: scale(0.97);
-  box-shadow: 0 2px 8px rgba(58, 95, 122, 0.3);
+  box-shadow: var(--shadow-primary-sm);
 }
 
 .btn-primary:disabled {
   background: var(--button-primary-bg-disabled);
+  cursor: not-allowed;
 }
 
 .btn-success {
-  background: var(--color-success);
-  color: var(--color-text-inverse);
-  box-shadow: 0 4px 12px rgba(106, 153, 131, 0.3);
+  background: var(--semantic-success);
+  color: var(--semantic-text-inverse);
+  box-shadow: var(--shadow-success-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-success:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 .btn-success:active {
   transform: scale(0.97);
-  box-shadow: 0 2px 8px rgba(106, 153, 131, 0.3);
+  box-shadow: var(--shadow-success-sm-light);
 }
 
 @media (min-width: 768px) {
@@ -360,7 +373,7 @@ const tryAgain = () => {
   .btn-primary:hover,
   .btn-success:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    box-shadow: var(--shadow-md);
   }
 }
 </style>

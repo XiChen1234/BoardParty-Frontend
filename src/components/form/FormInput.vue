@@ -45,7 +45,7 @@ const inputValue = computed({
 .form-label {
   font-size: 14px;
   font-weight: 500;
-  color: var(--color-text-primary);
+  color: var(--semantic-text-primary);
   margin-bottom: 4px;
 }
 
@@ -54,7 +54,7 @@ const inputValue = computed({
   height: 44px;
   padding: 0 16px;
   font-size: 14px;
-  color: var(--color-text-primary);
+  color: var(--semantic-text-primary);
   background: var(--input-bg);
   border: 1px solid var(--input-border);
   border-radius: 8px;
@@ -64,20 +64,20 @@ const inputValue = computed({
 }
 
 .form-input::placeholder {
-  color: var(--color-text-placeholder);
+  color: var(--semantic-text-placeholder);
 }
 
 .form-input:focus {
   border-color: var(--input-focus-border);
-  box-shadow: 0 0 0 3px rgba(58, 95, 122, 0.15);
+  box-shadow: var(--shadow-input-focus);
 }
 
 .form-input--error {
-  border-color: var(--color-danger);
+  border-color: var(--semantic-danger);
 }
 
 .form-input--error:focus {
-  box-shadow: 0 0 0 3px rgba(199, 80, 71, 0.15);
+  box-shadow: var(--shadow-input-error);
 }
 
 .form-input:disabled {
@@ -87,6 +87,6 @@ const inputValue = computed({
 
 .form-error {
   font-size: 12px;
-  color: var(--color-danger);
+  color: var(--semantic-danger);
 }
 </style>

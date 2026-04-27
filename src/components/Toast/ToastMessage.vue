@@ -76,9 +76,9 @@ defineExpose({
   gap: 12px;
   padding: 10px 14px;
   margin-bottom: 10px;
-  background: var(--color-bg-card);
+  background: var(--semantic-bg-card);
   border-radius: 6px;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-md);
   pointer-events: auto;
 }
 

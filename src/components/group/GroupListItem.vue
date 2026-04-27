@@ -49,29 +49,29 @@ function getRoleText(role: UserRole): string {
 
 <style scoped>
 .group-list-item {
-  background-color: var(--color-bg-card);
+  background-color: var(--semantic-bg-card);
   padding: 12px;
   display: flex;
   align-items: center;
   gap: 12px;
   cursor: pointer;
   transition: background-color 0.2s;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--shadow-sm-light);
 }
 
 .group-list-item:hover {
-  background-color: var(--color-bg-hover);
+  background-color: var(--semantic-bg-hover);
 }
 
 .group-list-item:active {
-  background-color: var(--color-bg-soft);
+  background-color: var(--semantic-bg-soft);
 }
 
 .item-avatar {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background-color: var(--color-primary);
+  background-color: var(--semantic-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -88,7 +88,7 @@ function getRoleText(role: UserRole): string {
 .avatar-placeholder {
   font-size: 20px;
   font-weight: 600;
-  color: var(--color-text-inverse);
+  color: var(--semantic-text-inverse);
 }
 
 .item-content {
@@ -108,7 +108,7 @@ function getRoleText(role: UserRole): string {
 .item-name {
   font-size: 15px;
   font-weight: 600;
-  color: var(--color-text-primary);
+  color: var(--semantic-text-primary);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -116,12 +116,18 @@ function getRoleText(role: UserRole): string {
 
 .member-count {
   font-size: 13px;
-  color: var(--color-text-secondary);
+  color: var(--semantic-text-secondary);
   flex-shrink: 0;
   width: 50px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+.member-count .iconfont {
+  font-size: 14px;
+  color: var(--semantic-text-tertiary);
+  margin-right: 4px;
 }
 
 .item-info {
@@ -138,20 +144,20 @@ function getRoleText(role: UserRole): string {
 
 .join-time {
   font-size: 11px;
-  color: var(--color-text-tertiary);
+  color: var(--semantic-text-tertiary);
   text-align: center;
 }
 
 .user-role {
   font-size: 13px;
-  color: var(--color-text-tertiary);
+  color: var(--semantic-text-tertiary);
   flex-shrink: 0;
 }
 
 .item-desc {
   flex: 1;
   font-size: 13px;
-  color: var(--color-text-tertiary);
+  color: var(--semantic-text-tertiary);
   overflow: hidden;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -161,7 +167,7 @@ function getRoleText(role: UserRole): string {
 
 .item-arrow {
   font-size: 14px;
-  color: var(--color-text-tertiary);
+  color: var(--semantic-text-tertiary);
   flex-shrink: 0;
 }
 </style>

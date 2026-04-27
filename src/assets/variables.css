@@ -1,138 +1,201 @@
 :root {
   /* ====================================
-     一、颜色资源（Palette）
-     仅用于定义颜色，不建议直接在业务代码中使用
+     颜色系统设计规范
+
+     架构：三层分离设计
+     - Palette (基础层): 原始色值定义
+     - Semantic (语义层): 按用途分类的变量
+     - Component (组件层): 具体组件的样式变量
+
+     命名规范：
+     - Palette: --palette-{family}-{scale}
+     - Semantic: --semantic-{category}-{variant}
+     - Component: --{component}-{property}
+
+     使用规范：
+     1. 业务代码应使用 Semantic 层变量
+     2. 组件开发应使用 Component 层变量
+     3. 禁止在组件内直接使用 Palette 层变量（除渐变等特殊场景）
+     4. 禁止硬编码颜色值，统一使用 CSS 变量
+
+     主题支持：
+     - 亮色主题：默认
+     - 暗色主题：通过 [data-theme="dark"] 选择器切换
+
+     对比度要求：
+     - 普通文本：≥ 4.5:1 (WCAG AA)
+     - 大文本/图标：≥ 3:1 (WCAG AA)
   ==================================== */
+
+  /* ====================================
+     Layer 0: 基础色板 (Palette)
+     所有色值在此定义，不引用其他变量
+     ==================================== */
 
   /* 主品牌蓝色系 */
-  --blue-1000: #1f2937;
-  --blue-900: #28455a;
-  --blue-700: #3a5f7a;
-  --blue-500: #5f7f99;
-  --blue-400: #8ba6b8;
-  --blue-300: #a6c1d4;
-  --blue-200: #c4d9e8;
-  --blue-100: #dce6ee;
-  --blue-50: #f0f4f7;
+  --palette-blue-1000: #1f2937;
+  --palette-blue-900: #28455a;
+  --palette-blue-700: #3a5f7a;
+  --palette-blue-500: #5f7f99;
+  --palette-blue-400: #8ba6b8;
+  --palette-blue-300: #a6c1d4;
+  --palette-blue-200: #c4d9e8;
+  --palette-blue-100: #dce6ee;
+  --palette-blue-50: #f0f4f7;
 
   /* 点缀颜色 */
-  --orange-500: #d98859;
-  --green-500: #6a9983;
+  --palette-orange-500: #d98859;
+
+  /* 绿色系 */
+  --palette-green-500: #6a9983;
+  --palette-green-400: #7eb8a0;
 
   /* 灰度体系（界面基础色） */
-  --gray-950: #0f172a;
-  --gray-900: #1e293b;
-  --gray-700: #475569;
-  --gray-500: #64748b;
-  --gray-400: #94a3b8;
-  --gray-300: #cbd5e1;
-  --gray-200: #e2e8f0;
-  --gray-100: #f1f5f9;
-  --gray-50: #f8f9fa;
-  --gray-0: #ffffff;
+  --palette-gray-950: #0f172a;
+  --palette-gray-900: #1e293b;
+  --palette-gray-700: #475569;
+  --palette-gray-600: #52627b;
+  --palette-gray-500: #64748b;
+  --palette-gray-400: #94a3b8;
+  --palette-gray-300: #cbd5e1;
+  --palette-gray-200: #e2e8f0;
+  --palette-gray-100: #f1f5f9;
+  --palette-gray-50: #f8f9fa;
+  --palette-gray-0: #ffffff;
 
   /* 状态颜色 */
-  --red-500: #c75047;
-  --red-100: #fbeae9;
-  --blue-500-2: #7ba3bd;
-  --green-400: #7eb8a0;
+  --palette-red-500: #c75047;
+  --palette-red-100: #fbeae9;
 
-  /* 醒目颜色 */
-  --success: #52c41a;
-  --info: #1890ff;
-  --warn: #faad14;
-  --error: #ff4d4f;
+  /* 功能色 */
+  --palette-success: #52c41a;
+  --palette-info: #1890ff;
+  --palette-warn: #faad14;
+  --palette-error: #ff4d4f;
 
-  /* 半透明 */
-  --transparent-10: rgba(0, 0, 0, 0.1);
-  --transparent-30: rgba(0, 0, 0, 0.3);
-  --transparent-60: rgba(0, 0, 0, 0.6);
-  --transparent-90: rgba(0, 0, 0, 0.9);
+  /* 透明色 */
+  --palette-transparent-10: rgba(0, 0, 0, 0.1);
+  --palette-transparent-30: rgba(0, 0, 0, 0.3);
+  --palette-transparent-60: rgba(0, 0, 0, 0.6);
+  --palette-transparent-90: rgba(0, 0, 0, 0.9);
 
   /* ====================================
-     二、语义变量（Semantic）
-     页面开发时主要使用这一层变量
-  ==================================== */
+     Layer 1: 语义变量 (Semantic)
+     按用途分类，引用 Palette 层变量
+     ==================================== */
 
-  /* 主品牌色 */
-  --color-primary: var(--blue-700);
-  --color-primary-hover: var(--blue-300);
-  --color-primary-soft: var(--blue-50);
-  --color-primary-border: var(--blue-100);
+  /* 主品牌语义 */
+  --semantic-primary: var(--palette-blue-700);
+  --semantic-primary-hover: var(--palette-blue-300);
+  --semantic-primary-soft: var(--palette-blue-50);
+  --semantic-primary-border: var(--palette-blue-100);
 
-  /* 功能点缀色 */
-  --color-accent: var(--orange-500);
-  --color-success: var(--green-500);
+  /* 功能语义 */
+  --semantic-accent: var(--palette-orange-500);
+  --semantic-success: var(--palette-green-500);
+  --semantic-danger: var(--palette-red-500);
+  --semantic-danger-bg: var(--palette-red-100);
 
   /* 卡片按钮背景色 */
-  --color-card-btn-primary: var(--blue-500-2);
-  --color-card-btn-secondary: var(--green-400);
+  --semantic-card-btn-primary: #7ba3bd;
+  --semantic-card-btn-secondary: var(--palette-green-400);
 
-  /* 页面背景 */
-  --color-bg: var(--gray-200);
-  --color-bg-page: var(--gray-100);
-  --color-bg-card: var(--gray-0);
-  --color-bg-soft: var(--gray-100);
-  --color-bg-hover: var(--blue-50);
+  /* 文字语义 */
+  --semantic-text-primary: var(--palette-gray-900);
+  --semantic-text-secondary: var(--palette-gray-700);
+  --semantic-text-tertiary: var(--palette-gray-500);
+  --semantic-text-placeholder: var(--palette-gray-300);
+  --semantic-text-inverse: var(--palette-gray-0);
 
-  /* 文字颜色 */
-  --color-text-primary: var(--gray-900);
-  --color-text-secondary: var(--gray-700);
-  --color-text-tertiary: var(--gray-500);
-  --color-text-placeholder: var(--gray-300);
-  --color-text-inverse: var(--gray-0);
+  /* 背景语义 */
+  --semantic-bg: var(--palette-gray-200);
+  --semantic-bg-page: var(--palette-gray-100);
+  --semantic-bg-card: var(--palette-gray-0);
+  --semantic-bg-soft: var(--palette-gray-100);
+  --semantic-bg-hover: var(--palette-blue-50);
 
-  /* 边框 */
-  --color-border: var(--gray-200);
-  --color-border-soft: var(--gray-100);
+  /* 边框语义 */
+  --semantic-border: var(--palette-gray-200);
+  --semantic-border-soft: var(--palette-gray-100);
 
-  /* 状态颜色 */
-  --color-danger: var(--red-500);
-  --color-danger-bg: var(--red-100);
-
-  /* 交互状态 */
-  --color-focus-ring: var(--blue-400);
-  --color-focus-bg: var(--gray-100);
+  /* 交互语义 */
+  --semantic-focus-ring: var(--palette-blue-400);
+  --semantic-focus-bg: var(--palette-gray-100);
 
   /* ====================================
-     三、组件变量（Component）
-     常见组件的默认样式变量
-  ==================================== */
+     Layer 2: 阴影变量 (Shadow)
+     统一管理阴影效果
+     ==================================== */
+
+  --shadow-color-dark: rgba(0, 0, 0, 0.1);
+  --shadow-color-dark-md: rgba(0, 0, 0, 0.15);
+  --shadow-color-primary: rgba(58, 95, 122, 0.3);
+  --shadow-color-primary-strong: rgba(58, 95, 122, 0.4);
+  --shadow-color-success: rgba(106, 153, 131, 0.3);
+  --shadow-color-danger: rgba(199, 80, 71, 0.15);
+  --shadow-color-overlay: rgba(0, 0, 0, 0.5);
+
+  --shadow-sm: 0 2px 8px var(--shadow-color-dark);
+  --shadow-sm-light: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 12px var(--shadow-color-dark);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+  --shadow-primary: 0 4px 16px var(--shadow-color-primary-strong);
+  --shadow-primary-sm: 0 4px 12px var(--shadow-color-primary);
+  --shadow-success-sm: 0 4px 12px var(--shadow-color-success);
+  --shadow-success-sm-light: 0 2px 8px var(--shadow-color-success);
+  --shadow-overlay: 0 8px 32px rgba(0, 0, 0, 0.15);
+  --shadow-input-focus: 0 0 0 3px var(--shadow-color-primary);
+  --shadow-input-error: 0 0 0 3px var(--shadow-color-danger);
+
+  /* ====================================
+     Layer 3: 组件变量 (Component)
+     特定组件的样式变量
+     ==================================== */
 
   /* 卡片组件 */
-  --card-bg: var(--color-bg-card);
-  --card-border: var(--color-border);
+  --card-bg: var(--semantic-bg-card);
+  --card-border: var(--semantic-border);
   --card-radius: 12px;
 
   /* 按钮组件 */
-  --button-primary-bg: var(--color-primary);
-  --button-primary-hover: var(--color-primary-hover);
-  --button-primary-text: var(--color-text-inverse);
-  --button-primary-bg-disabled: var(--gray-500);
+  --button-primary-bg: var(--semantic-primary);
+  --button-primary-hover: var(--semantic-primary-hover);
+  --button-primary-text: var(--semantic-text-inverse);
+  --button-primary-bg-disabled: var(--palette-gray-500);
 
-  /* 次要按钮 */
-  --button-secondary-bg: var(--blue-50);
-  --button-secondary-border: var(--blue-200);
-  --button-secondary-hover: var(--blue-100);
-  --button-secondary-text: var(--color-primary);
+  --button-secondary-bg: var(--palette-blue-50);
+  --button-secondary-border: var(--palette-blue-200);
+  --button-secondary-hover: var(--palette-blue-100);
+  --button-secondary-text: var(--semantic-primary);
 
-  /* 危险按钮 */
-  --button-danger-bg: var(--color-danger);
-  --button-danger-hover: var(--red-100);
-  --button-danger-text: var(--color-text-inverse);
+  --button-danger-bg: var(--semantic-danger);
+  --button-danger-hover: var(--palette-red-100);
+  --button-danger-text: var(--semantic-text-inverse);
 
   /* 输入框组件 */
-  --input-bg: var(--gray-0);
-  --input-border: var(--color-border);
-  --input-focus-border: var(--color-primary);
+  --input-bg: var(--palette-gray-0);
+  --input-border: var(--semantic-border);
+  --input-focus-border: var(--semantic-primary);
 
   /* 标签组件 */
-  --tag-bg: var(--color-bg-soft);
-  --tag-text: var(--color-text-secondary);
+  --tag-bg: var(--semantic-bg-soft);
+  --tag-text: var(--semantic-text-secondary);
 
   /* Toast 组件 */
-  --toast-success: var(--success);
-  --toast-info: var(--info);
-  --toast-warn: var(--warn);
-  --toast-error: var(--error);
+  --toast-success: var(--palette-success);
+  --toast-info: var(--palette-info);
+  --toast-warn: var(--palette-warn);
+  --toast-error: var(--palette-error);
+
+  /* ====================================
+     渐变变量 (Gradient)
+     统一管理渐变效果
+     ==================================== */
+
+  --gradient-primary: linear-gradient(
+    135deg,
+    var(--semantic-primary) 0%,
+    var(--palette-blue-500) 100%
+  );
+  --gradient-card-front: linear-gradient(135deg, var(--palette-blue-500), var(--palette-blue-1000));
 }

@@ -40,12 +40,12 @@ const checked = computed({
 .checkbox-input {
   width: 16px;
   height: 16px;
-  accent-color: var(--color-primary);
+  accent-color: var(--semantic-primary);
   cursor: pointer;
 }
 
 .checkbox-label {
-  color: var(--color-text-secondary);
+  color: var(--semantic-text-secondary);
   font-size: 14px;
 }
 </style>

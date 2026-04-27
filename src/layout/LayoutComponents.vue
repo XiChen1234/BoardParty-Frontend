@@ -49,7 +49,7 @@ const isTabPage = computed(() => {
   position: relative;
   flex: 1;
   overflow-y: auto;
-  background-color: var(--color-bg-page);
+  background-color: var(--semantic-bg-page);
   -webkit-overflow-scrolling: touch;
 }
 

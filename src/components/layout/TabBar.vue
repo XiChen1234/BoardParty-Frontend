@@ -38,11 +38,11 @@ const switchTab = (tabName: string) => {
 <style scoped>
 .tab-bar {
   height: 100px;
-  background-color: var(--color-bg-card);
+  background-color: var(--semantic-bg-card);
   display: flex;
   justify-content: space-around;
   align-items: center;
-  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 -2px 10px var(--shadow-color-dark);
   z-index: 100;
   padding-bottom: env(safe-area-inset-bottom);
 }
@@ -65,17 +65,17 @@ const switchTab = (tabName: string) => {
 .tab-icon {
   font-size: 30px;
   margin-bottom: 4px;
-  color: var(--color-text-tertiary);
+  color: var(--semantic-text-tertiary);
 }
 
 .tab-label {
   font-size: 12px;
-  color: var(--color-text-tertiary);
+  color: var(--semantic-text-tertiary);
 }
 
 .tab-item.active .tab-icon,
 .tab-item.active .tab-label {
-  color: var(--color-primary);
+  color: var(--semantic-primary);
   font-weight: 500;
 }
 </style>

@@ -112,8 +112,8 @@ onUnmounted(() => {
   position: relative;
   width: 160px;
   height: 160px;
-  background: var(--color-bg-card);
-  border: 2px dashed var(--color-border);
+  background: var(--semantic-bg-card);
+  border: 2px dashed var(--semantic-border);
   border-radius: 12px;
   cursor: pointer;
   transition: border-color 0.2s ease, background-color 0.2s ease;
@@ -121,8 +121,8 @@ onUnmounted(() => {
 }
 
 .image-uploader:hover {
-  border-color: var(--color-primary);
-  background: var(--color-bg-hover);
+  border-color: var(--semantic-primary);
+  background: var(--semantic-bg-hover);
 }
 
 .image-uploader__placeholder {
@@ -138,25 +138,25 @@ onUnmounted(() => {
 
 .image-uploader__placeholder .iconfont {
   font-size: 32px;
-  color: var(--color-text-tertiary);
+  color: var(--semantic-text-tertiary);
   margin-bottom: 8px;
   transition: color 0.2s ease;
 }
 
 .image-uploader:hover .image-uploader__placeholder .iconfont {
-  color: var(--color-primary);
+  color: var(--semantic-primary);
 }
 
 .image-uploader__text {
   font-size: 14px;
   font-weight: 500;
-  color: var(--color-text-secondary);
+  color: var(--semantic-text-secondary);
   margin-bottom: 4px;
 }
 
 .image-uploader__hint {
   font-size: 12px;
-  color: var(--color-text-placeholder);
+  color: var(--semantic-text-placeholder);
 }
 
 .image-uploader__preview {
@@ -176,7 +176,7 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--transparent-60);
+  background: var(--palette-transparent-60);
 }
 
 .image-uploader__progress {
@@ -189,26 +189,26 @@ onUnmounted(() => {
 .image-uploader__progress-bar {
   width: 100%;
   height: 6px;
-  background: var(--transparent-30);
+  background: var(--palette-transparent-30);
   border-radius: 4px;
   overflow: hidden;
 }
 
 .image-uploader__progress-fill {
   height: 100%;
-  background: var(--color-success);
+  background: var(--semantic-success);
   transition: width 0.2s linear;
 }
 
 .image-uploader__progress-text {
   text-align: center;
   font-size: 14px;
-  color: var(--color-text-inverse);
+  color: var(--semantic-text-inverse);
 }
 
 .image-uploader__error-text {
   font-size: 14px;
-  color: var(--color-text-inverse);
+  color: var(--semantic-text-inverse);
 }
 
 .image-uploader__delete {
@@ -219,7 +219,7 @@ onUnmounted(() => {
   height: 22px;
   border: none;
   border-radius: 50%;
-  background: var(--transparent-30);
+  background: var(--palette-transparent-30);
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -229,11 +229,11 @@ onUnmounted(() => {
 }
 
 .image-uploader__delete:hover {
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: var(--shadow-color-overlay);
 }
 
 .image-uploader__delete .iconfont {
-  color: var(--color-danger);
+  color: var(--semantic-danger);
   font-size: 14px;
 }
 </style>

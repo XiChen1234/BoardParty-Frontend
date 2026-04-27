@@ -16,9 +16,9 @@ const RoleTextMap: Record<UserRole, string> = {
 }
 
 const RoleStyleMap: Record<UserRole, { background: string; color: string }> = {
-  [UserRole.CREATOR]: { background: 'var(--color-accent)', color: 'var(--color-text-inverse)' },
-  [UserRole.ADMIN]: { background: 'var(--color-primary)', color: 'var(--color-text-inverse)' },
-  [UserRole.MEMBER]: { background: 'var(--color-bg-soft)', color: 'var(--color-text-secondary)' },
+  [UserRole.CREATOR]: { background: 'var(--semantic-accent)', color: 'var(--semantic-text-inverse)' },
+  [UserRole.ADMIN]: { background: 'var(--semantic-primary)', color: 'var(--semantic-text-inverse)' },
+  [UserRole.MEMBER]: { background: 'var(--semantic-bg-soft)', color: 'var(--semantic-text-secondary)' },
 }
 
 function getRoleText(role: UserRole): string {
@@ -160,12 +160,12 @@ onMounted(async () => {
   flex-direction: column;
   height: 100%;
   padding: 16px;
-  background-color: var(--color-bg-page);
+  background-color: var(--semantic-bg-page);
   overflow: hidden;
 }
 
 .group-info {
-  background-color: var(--color-bg-card);
+  background-color: var(--semantic-bg-card);
   border-radius: var(--card-radius);
   padding: 16px;
   margin-bottom: 12px;
@@ -181,7 +181,7 @@ onMounted(async () => {
   width: 56px;
   height: 56px;
   border-radius: var(--card-radius);
-  background-color: var(--color-primary);
+  background-color: var(--semantic-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -198,7 +198,7 @@ onMounted(async () => {
 .avatar-placeholder {
   font-size: 24px;
   font-weight: 600;
-  color: var(--color-text-inverse);
+  color: var(--semantic-text-inverse);
 }
 
 .group-header-info {
@@ -209,7 +209,7 @@ onMounted(async () => {
 .group-name {
   font-size: 18px;
   font-weight: 600;
-  color: var(--color-text-primary);
+  color: var(--semantic-text-primary);
   margin: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -221,12 +221,12 @@ onMounted(async () => {
   align-items: center;
   gap: 6px;
   font-size: 13px;
-  color: var(--color-text-secondary);
+  color: var(--semantic-text-secondary);
   margin-top: 4px;
 }
 
 .dot {
-  color: var(--color-text-tertiary);
+  color: var(--semantic-text-tertiary);
 }
 
 .group-desc-wrapper {
@@ -239,7 +239,7 @@ onMounted(async () => {
 .group-desc {
   flex: 1;
   font-size: 14px;
-  color: var(--color-text-secondary);
+  color: var(--semantic-text-secondary);
   margin: 0;
   line-height: 1.5;
   word-break: break-word;
@@ -258,7 +258,7 @@ onMounted(async () => {
 
 .desc-toggle {
   font-size: 13px;
-  color: var(--color-primary);
+  color: var(--semantic-primary);
   cursor: pointer;
   user-select: none;
   flex-shrink: 0;
@@ -288,21 +288,21 @@ onMounted(async () => {
 }
 
 .action-btn.primary {
-  background-color: var(--color-card-btn-primary);
+  background-color: var(--semantic-card-btn-primary);
 }
 
 .action-btn.secondary {
-  background-color: var(--color-card-btn-secondary);
+  background-color: var(--semantic-card-btn-secondary);
 }
 
 .action-text {
   font-size: 15px;
-  color: var(--color-text-inverse);
+  color: var(--semantic-text-inverse);
 }
 
 .member-section {
   flex: 1;
-  background-color: var(--color-bg-card);
+  background-color: var(--semantic-bg-card);
   border-radius: var(--card-radius);
   overflow: hidden;
   display: flex;
@@ -314,18 +314,18 @@ onMounted(async () => {
   align-items: center;
   gap: 8px;
   padding: 16px;
-  border-bottom: 1px solid var(--color-border-soft);
+  border-bottom: 1px solid var(--semantic-border-soft);
 }
 
 .section-title {
   font-size: 16px;
   font-weight: 600;
-  color: var(--color-text-primary);
+  color: var(--semantic-text-primary);
 }
 
 .section-count {
   font-size: 14px;
-  color: var(--color-text-tertiary);
+  color: var(--semantic-text-tertiary);
 }
 
 .member-list {
@@ -347,18 +347,18 @@ onMounted(async () => {
 }
 
 .member-item:hover {
-  background-color: var(--color-bg-hover);
+  background-color: var(--semantic-bg-hover);
 }
 
 .member-item:active {
-  background-color: var(--color-bg-soft);
+  background-color: var(--semantic-bg-soft);
 }
 
 .member-avatar {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background-color: var(--color-primary);
+  background-color: var(--semantic-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -375,7 +375,7 @@ onMounted(async () => {
 .member-name {
   flex: 1;
   font-size: 14px;
-  color: var(--color-text-primary);
+  color: var(--semantic-text-primary);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -394,15 +394,15 @@ onMounted(async () => {
   border-radius: 4px;
   font-size: 12px;
   font-weight: 500;
-  background-color: var(--color-primary-soft);
-  color: var(--color-primary);
+  background-color: var(--semantic-primary-soft);
+  color: var(--semantic-primary);
   flex-shrink: 0;
 }
 
 .join-time {
   padding: 12px 16px;
   font-size: 13px;
-  color: var(--color-text-tertiary);
+  color: var(--semantic-text-tertiary);
   text-align: center;
 }
 </style>
