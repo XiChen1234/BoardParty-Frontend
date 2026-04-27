@@ -14,7 +14,6 @@ const router = useRouter()
 const filterType = ref<GroupFilterType>(GroupFilterType.ALL)
 const groupList = ref<GroupListItem[]>([])
 const loading = ref(false)
-const error = ref<string | null>(null)
 
 const filterOptions = [
   { key: GroupFilterType.ALL, label: '全部' },
@@ -35,7 +34,6 @@ const filteredList = computed(() => {
 
 async function fetchGroupList() {
   loading.value = true
-  error.value = null
   try {
     const res = await getUserGroups()
     groupList.value = res
@@ -80,11 +78,7 @@ onMounted(() => {
 
     <div class="group-content">
       <ContentLoading :show="loading" />
-      <div v-if="error" class="group-error">
-        <span>{{ error }}</span>
-        <BaseButton variant="primary" @click="fetchGroupList" class="retry-btn">重试</BaseButton>
-      </div>
-      <TransitionGroup v-else-if="filteredList.length > 0" name="list">
+      <TransitionGroup v-if="filteredList.length > 0" name="list">
         <GroupListItemComponent v-for="item in filteredList" :key="item.id" :item="item" @enter="handleEnterGroup" />
       </TransitionGroup>
       <div v-else class="group-empty">
