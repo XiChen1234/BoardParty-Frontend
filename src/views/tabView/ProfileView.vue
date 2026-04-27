@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import BaseButton from '@/components/form/BaseButton.vue';
 import ContentLoading from '@/components/loading/ContentLoading.vue';
 import { useUserStore } from '@/store/userStore';
 import type { CommonError } from '@/types/apiType';
@@ -63,7 +64,7 @@ watch(() => userInfo.value?.avatarUrl, () => {
           </div>
           <div class="user-info">
             <h2 class="nickname">登录后查看更多内容</h2>
-            <button class="login-button" @click="handleLogin">登录 / 注册</button>
+            <BaseButton variant="primary" size="small" @click="handleLogin" class="login-button">登录 / 注册</BaseButton>
           </div>
         </div>
       </div>
@@ -195,24 +196,11 @@ watch(() => userInfo.value?.avatarUrl, () => {
 
 .login-button {
   margin-top: 4px;
-  padding: 6px 16px;
-  background-color: var(--semantic-primary);
-  border: none;
-  border-radius: 16px;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--semantic-text-inverse);
-  cursor: pointer;
-  transition: all 0.2s;
   align-self: flex-start;
 }
 
 .login-button:hover {
   background-color: var(--semantic-primary-hover);
-}
-
-.login-button:active {
-  transform: scale(0.98);
 }
 
 /* 统计卡片 */

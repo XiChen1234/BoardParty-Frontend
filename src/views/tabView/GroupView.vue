@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import { GroupFilterType, UserRole } from '@/types/groupType'
 import type { GroupListItem } from '@/types/groupType'
 import { getUserGroups } from '@/api/groupAPI'
+import BaseButton from '@/components/form/BaseButton.vue'
 import GroupListItemComponent from '@/components/group/GroupListItem.vue'
 import ContentLoading from '@/components/loading/ContentLoading.vue'
 import { toast } from '@/utils/toast'
@@ -81,16 +82,16 @@ onMounted(() => {
       <ContentLoading :show="loading" />
       <div v-if="error" class="group-error">
         <span>{{ error }}</span>
-        <button class="retry-btn" @click="fetchGroupList">重试</button>
+        <BaseButton variant="primary" @click="fetchGroupList" class="retry-btn">重试</BaseButton>
       </div>
       <TransitionGroup v-else-if="filteredList.length > 0" name="list">
         <GroupListItemComponent v-for="item in filteredList" :key="item.id" :item="item" @enter="handleEnterGroup" />
       </TransitionGroup>
       <div v-else class="group-empty">
         <span>暂无小圈子</span>
-        <button class="empty-create-btn" @click="handleCreate">
+        <BaseButton variant="primary" @click="handleCreate" class="empty-create-btn">
           <i class="iconfont icon-add"></i>创建小圈子
-        </button>
+        </BaseButton>
       </div>
     </div>
 
@@ -188,13 +189,7 @@ onMounted(() => {
 }
 
 .retry-btn {
-  padding: 8px 16px;
-  background-color: var(--semantic-primary);
-  border: none;
   border-radius: 16px;
-  font-size: 14px;
-  color: var(--semantic-text-inverse);
-  cursor: pointer;
 }
 
 .group-empty {
@@ -209,19 +204,11 @@ onMounted(() => {
 }
 
 .empty-create-btn {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 8px 16px;
-  background-color: var(--semantic-primary);
-  border: none;
   border-radius: 16px;
-  font-size: 14px;
-  color: var(--semantic-text-inverse);
-  cursor: pointer;
+  gap: 4px;
 }
 
-.empty-create-btn .iconfont {
+.empty-create-btn :deep(.iconfont) {
   font-size: 16px;
 }
 

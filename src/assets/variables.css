@@ -172,6 +172,10 @@
   --button-danger-hover: var(--palette-red-100);
   --button-danger-text: var(--semantic-text-inverse);
 
+  --button-success-bg: var(--semantic-success);
+  --button-success-hover: var(--palette-green-400);
+  --button-success-text: var(--semantic-text-inverse);
+
   /* 输入框组件 */
   --input-bg: var(--palette-gray-0);
   --input-border: var(--semantic-border);

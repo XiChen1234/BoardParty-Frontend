@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 
 interface Props {
-  variant?: 'primary' | 'secondary' | 'danger'
+  variant?: 'primary' | 'secondary' | 'danger' | 'success'
   size?: 'small' | 'medium' | 'large'
   loading?: boolean
   disabled?: boolean
@@ -98,6 +98,15 @@ const buttonClasses = computed(() => [
   background: var(--button-danger-hover);
 }
 
+.base-button--success {
+  color: var(--button-success-text);
+  background: var(--button-success-bg);
+}
+
+.base-button--success:hover:not(:disabled) {
+  background: var(--button-success-hover);
+}
+
 .base-button--disabled,
 .base-button:disabled {
   cursor: not-allowed;
@@ -117,6 +126,11 @@ const buttonClasses = computed(() => [
 .base-button--disabled.base-button--danger,
 .base-button--danger:disabled {
   background: var(--button-danger-hover);
+}
+
+.base-button--disabled.base-button--success,
+.base-button--success:disabled {
+  background: var(--button-success-hover);
 }
 
 .base-button--loading {

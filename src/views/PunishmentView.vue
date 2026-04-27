@@ -3,6 +3,7 @@ import { ref, onUnmounted } from 'vue'
 import type { Punishment } from '@/types/punishmentType'
 import { getPublicPunishment } from '@/api/punishmentAPI'
 import { toast } from '@/utils/toast'
+import BaseButton from '@/components/form/BaseButton.vue'
 
 type State = 'idle' | 'spinning' | 'stopped'
 const state = ref<State>('idle')
@@ -143,8 +144,11 @@ const tryAgain = () => {
         </div>
       </div>
       <div class="action-list">
-        <button class="btn-primary" @click="tryAgain" :disabled="state === 'idle' || state === 'spinning'">再抽一次</button>
-        <button class="btn-success">完成惩罚</button>
+        <BaseButton variant="primary" size="large" @click="tryAgain"
+          :disabled="state === 'idle' || state === 'spinning'" class="btn-primary">再抽一次</BaseButton>
+        <BaseButton variant="success" size="large" :disabled="state === 'idle' || state === 'spinning'"
+          class="btn-success">
+          完成惩罚</BaseButton>
       </div>
     </div>
   </div>
@@ -280,56 +284,22 @@ const tryAgain = () => {
   max-width: 280px;
 }
 
-.action-list button {
-  width: 100%;
-  padding: 16px 24px;
-  font-size: 16px;
-  font-weight: 600;
-  border: none;
-  border-radius: var(--card-radius);
-  cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-  -webkit-tap-highlight-color: transparent;
-  touch-action: manipulation;
-}
-
-.btn-primary {
-  background: var(--semantic-accent);
-  color: var(--semantic-text-inverse);
+.action-list .btn-primary {
   box-shadow: var(--shadow-primary-sm);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.btn-primary:hover {
+.action-list .btn-primary:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
 
-.btn-primary:active {
-  transform: scale(0.97);
-  box-shadow: var(--shadow-primary-sm);
-}
-
-.btn-primary:disabled {
-  background: var(--button-primary-bg-disabled);
-  cursor: not-allowed;
-}
-
-.btn-success {
-  background: var(--semantic-success);
-  color: var(--semantic-text-inverse);
+.action-list .btn-success {
   box-shadow: var(--shadow-success-sm);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.btn-success:hover {
+.action-list .btn-success:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-}
-
-.btn-success:active {
-  transform: scale(0.97);
-  box-shadow: var(--shadow-success-sm-light);
 }
 
 @media (min-width: 768px) {
@@ -364,14 +334,13 @@ const tryAgain = () => {
     gap: 16px;
   }
 
-  .action-list button {
+  .action-list .btn-primary,
+  .action-list .btn-success {
     flex: 1;
-    padding: 14px 20px;
-    font-size: 15px;
   }
 
-  .btn-primary:hover,
-  .btn-success:hover {
+  .action-list .btn-primary:hover:not(:disabled),
+  .action-list .btn-success:hover {
     transform: translateY(-2px);
     box-shadow: var(--shadow-md);
   }
