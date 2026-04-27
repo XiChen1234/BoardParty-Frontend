@@ -208,7 +208,7 @@ watch(() => userInfo.value?.avatarUrl, () => {
 }
 
 .login-button:hover {
-  background-color: var(--color-primary-dark);
+  background-color: var(--color-primary-hover);
 }
 
 .login-button:active {
