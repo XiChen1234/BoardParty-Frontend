@@ -29,7 +29,7 @@ const state = reactive<ConfirmState>({
 })
 
 function showConfirm(options: ConfirmOptions): Promise<boolean> {
-  state.message = options.message
+  state.message = options.message || '确认操作吗？'
   state.confirmText = options.confirmText || '确认'
   state.cancelText = options.cancelText || '取消'
   state.onConfirm = options.onConfirm || null

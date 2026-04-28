@@ -2,6 +2,7 @@
 import { useRouter, useRoute } from 'vue-router'
 import { computed } from 'vue'
 import { useUserStore } from '@/store/userStore'
+import { useBackGuard } from '@/store/backStore'
 
 const router = useRouter()
 const route = useRoute()
@@ -34,11 +35,17 @@ const pageTitle = computed(() => {
  */
 const showBack = computed(() => !isTabPage.value)
 
+// 拦截返回方法
+const back = useBackGuard().executeBack
+
 /**
  * 返回上一页
  */
-const goBack = () => {
-  router.back()
+const goBack = async () => {
+  const canBack = await back()
+  if (canBack) {
+    router.back()
+  }
 }
 </script>
 

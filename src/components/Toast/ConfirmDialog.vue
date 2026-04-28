@@ -45,7 +45,6 @@ const { state, handleConfirm, handleCancel, handleOverlayClick } = useConfirmDia
   width: 100%;
   max-width: 400px;
   background: var(--semantic-bg-card);
-  border-radius: var(--card-radius) var(--card-radius) 0 0;
   padding: 24px;
   box-shadow: var(--shadow-overlay);
 }

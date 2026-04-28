@@ -8,9 +8,11 @@ import { FormInput, BaseButton, ImageUploader } from '@/components/form'
 import { createGroup } from '@/api/groupAPI'
 import { ResponseCode } from '@/types/responseCode'
 import { toast } from '@/utils/toast'
-import { ref, reactive, computed, watch } from 'vue'
+import { ref, reactive, computed, watch, onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
 import type { CommonError } from '@/types/apiType'
+import { useBackGuard } from '@/store/backStore'
+import { showConfirm } from '@/utils/confirm'
 
 /**
  * 表单数据接口
@@ -235,6 +237,25 @@ const handleReset = () => {
   uploaderRef.value?.reset()
   toast.info('表单已重置')
 }
+
+const setBack = useBackGuard().setBeforeBack
+onMounted(() => {
+  setBack(async () => {
+    // 当用户点击返回按钮时，检查是否有未保存的更改
+    if (formData.name.trim() ||
+      formData.description.trim() ||
+      formData.avatarUrl.trim()
+    ) {
+      return await showConfirm({
+        message: '当前有未保存的更改，退出后将丢失',
+      })
+    }
+    return true
+  })
+})
+onUnmounted(() => {
+  setBack(null)
+})
 </script>
 
 <template>
