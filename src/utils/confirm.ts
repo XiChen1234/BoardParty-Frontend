@@ -25,7 +25,7 @@ const state = reactive<ConfirmState>({
   cancelText: '取消',
   onConfirm: null,
   onCancel: null,
-  resolve: null
+  resolve: null,
 })
 
 function showConfirm(options: ConfirmOptions): Promise<boolean> {
@@ -74,7 +74,7 @@ export function useConfirmDialog() {
     state: readonly(state),
     handleConfirm,
     handleCancel,
-    handleOverlayClick
+    handleOverlayClick,
   }
 }
 

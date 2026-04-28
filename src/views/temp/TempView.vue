@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { showConfirm } from '@/components/Toast/confirmApi'
+import { showConfirm } from '@/utils/confirm'
 
 async function testConfirmDelete() {
   const confirmed = await showConfirm({

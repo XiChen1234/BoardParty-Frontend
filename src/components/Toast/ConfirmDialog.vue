@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { useConfirmDialog } from './confirmApi'
+import { useConfirmDialog } from '@/utils/confirm';
+import BaseButton from '@/components/form/BaseButton.vue'
 
 const { state, handleConfirm, handleCancel, handleOverlayClick } = useConfirmDialog()
-</script>
+</script>c
 
 <template>
   <Teleport to="body">
@@ -13,12 +14,12 @@ const { state, handleConfirm, handleCancel, handleOverlayClick } = useConfirmDia
             <p class="confirm-message">{{ state.message }}</p>
           </div>
           <div class="confirm-actions">
-            <button class="btn btn-cancel" @click="handleCancel">
+            <BaseButton variant="secondary" @click="handleCancel">
               {{ state.cancelText }}
-            </button>
-            <button class="btn btn-confirm" @click="handleConfirm">
+            </BaseButton>
+            <BaseButton variant="danger" @click="handleConfirm">
               {{ state.confirmText }}
-            </button>
+            </BaseButton>
           </div>
         </div>
       </div>
@@ -64,36 +65,6 @@ const { state, handleConfirm, handleCancel, handleOverlayClick } = useConfirmDia
 .confirm-actions {
   display: flex;
   gap: 12px;
-}
-
-.btn {
-  flex: 1;
-  height: 44px;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.btn-cancel {
-  background: var(--button-secondary-bg);
-  color: var(--button-secondary-text);
-  border: 1px solid var(--button-secondary-border);
-}
-
-.btn-cancel:hover {
-  background: var(--button-secondary-hover);
-}
-
-.btn-confirm {
-  background: var(--button-danger-bg);
-  color: var(--button-danger-text);
-}
-
-.btn-confirm:hover {
-  background: var(--button-danger-hover);
 }
 
 .confirm-enter-active,
