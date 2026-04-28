@@ -284,24 +284,6 @@ const tryAgain = () => {
   max-width: 280px;
 }
 
-.action-list .btn-primary {
-  box-shadow: var(--shadow-primary-sm);
-}
-
-.action-list .btn-primary:hover:not(:disabled) {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-}
-
-.action-list .btn-success {
-  box-shadow: var(--shadow-success-sm);
-}
-
-.action-list .btn-success:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-}
-
 @media (min-width: 768px) {
   .page {
     padding: 24px;
@@ -337,12 +319,6 @@ const tryAgain = () => {
   .action-list .btn-primary,
   .action-list .btn-success {
     flex: 1;
-  }
-
-  .action-list .btn-primary:hover:not(:disabled),
-  .action-list .btn-success:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
   }
 }
 </style>
