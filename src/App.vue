@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted } from 'vue';
 import { useUserStore } from './store/userStore';
+import ConfirmDialog from './components/Toast/ConfirmDialog.vue';
 
 const userStore = useUserStore()
 
@@ -13,6 +14,7 @@ onMounted(() => {
 
 <template>
   <router-view />
+  <ConfirmDialog />
 </template>
 
 <style>
