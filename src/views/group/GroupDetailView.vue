@@ -56,35 +56,63 @@ function isCurrentUser(member: GroupMember): boolean {
 }
 
 const menuOpen = ref(false)
-const menuOptions: MenuOption[] = [
-  {
-    id: 1,
-    icon: 'icon-edit',
-    label: '编辑小圈',
-    action: async () => {
-      console.log('执行操作: edit')
+const menuOptions = computed<MenuOption[]>(() => {
+  if (!groupDetail.value) return []
+  const ability = getAbility(groupDetail.value.userRole)
+  const all: MenuOption[] = [
+    {
+      id: 1,
+      icon: 'icon-edit',
+      label: '编辑小圈',
+      action: async () => {
+        console.log('执行操作: edit')
+      },
+      danger: false,
     },
-    danger: false,
-  },
-  {
-    id: 2,
-    icon: 'icon-back',
-    label: '退出小圈',
-    action: async () => {
-      console.log('执行操作: quit')
+    {
+      id: 2,
+      icon: 'icon-back',
+      label: '退出小圈',
+      action: async () => {
+        console.log('执行操作: quit')
+      },
+      danger: true,
     },
-    danger: true,
-  },
-  {
-    id: 3,
-    icon: 'icon-error',
-    label: '解散小圈',
-    action: async () => {
-      console.log('执行操作: dissolve')
+    {
+      id: 3,
+      icon: 'icon-error',
+      label: '解散小圈',
+      action: async () => {
+        console.log('执行操作: dissolve')
+      },
+      danger: true,
     },
-    danger: true,
-  },
-]
+  ]
+  return all.filter((item) => {
+    switch (item.id) {
+      case 1:
+        return ability.canEdit
+      case 2:
+        return ability.canQuit
+      case 3:
+        return ability.canDissolve
+      default:
+        return true
+    }
+  })
+})
+
+
+
+function getAbility(role: UserRole) {
+  const isCreator = role === UserRole.CREATOR
+  const isAdmin = role === UserRole.ADMIN
+  return {
+    canEdit: isCreator || isAdmin,
+    canQuit: !isCreator,
+    canDissolve: isCreator,
+  }
+}
 
 function checkDescOverflow() {
   if (!descRef.value) return
