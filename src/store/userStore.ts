@@ -36,6 +36,11 @@ export const useUserStore = defineStore('user', {
       this.userInfo = null
       removeToken()
     },
+    /**
+     * 获取用户信息
+     * 调用获取用户信息接口获取用户信息
+     * @returns 用户信息
+     */
     async fetchUserInfoAction() {
       const data = await getUserInfo()
       this.userInfo = data
