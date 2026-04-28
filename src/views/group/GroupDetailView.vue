@@ -6,6 +6,8 @@ import { useUserStore } from '@/store/userStore'
 import { UserRole } from '@/types/groupType'
 import type { GroupDetail, GroupMember } from '@/types/groupType'
 import ContentLoading from '@/components/loading/ContentLoading.vue'
+import MoreMenu from '@/components/MoreMenu.vue'
+import type { MenuOption } from '@/components/MoreMenu.vue'
 import type { CommonError } from '@/types/apiType'
 import { toast } from '@/utils/toast'
 
@@ -52,6 +54,37 @@ const sortedMemberList = computed(() => {
 function isCurrentUser(member: GroupMember): boolean {
   return member.id === currentUserId.value
 }
+
+const menuOpen = ref(false)
+const menuOptions: MenuOption[] = [
+  {
+    id: 1,
+    icon: 'icon-edit',
+    label: '编辑小圈',
+    action: () => {
+      console.log('执行操作: edit')
+    },
+    danger: false,
+  },
+  {
+    id: 2,
+    icon: 'icon-back',
+    label: '退出小圈',
+    action: () => {
+      console.log('执行操作: quit')
+    },
+    danger: true,
+  },
+  {
+    id: 3,
+    icon: 'icon-error',
+    label: '解散小圈',
+    action: () => {
+      console.log('执行操作: dissolve')
+    },
+    danger: true,
+  },
+]
 
 function checkDescOverflow() {
   if (!descRef.value) return
@@ -107,6 +140,7 @@ onMounted(async () => {
               <span>我的身份：{{ getRoleText(groupDetail.userRole) }}</span>
             </div>
           </div>
+          <MoreMenu v-model="menuOpen" :options="menuOptions" />
         </div>
 
         <div class="group-desc-wrapper" v-if="groupDetail.description">
@@ -172,6 +206,12 @@ onMounted(async () => {
 }
 
 .info-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.group-desc-wrapper {
   display: flex;
   gap: 12px;
   align-items: center;
