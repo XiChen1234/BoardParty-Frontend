@@ -3,5 +3,5 @@ export interface MenuOption {
   icon: string
   label: string
   danger?: boolean
-  action: () => void
+  action: () => Promise<void>
 }

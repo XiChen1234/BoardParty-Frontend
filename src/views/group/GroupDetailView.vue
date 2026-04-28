@@ -61,7 +61,7 @@ const menuOptions: MenuOption[] = [
     id: 1,
     icon: 'icon-edit',
     label: '编辑小圈',
-    action: () => {
+    action: async () => {
       console.log('执行操作: edit')
     },
     danger: false,
@@ -70,7 +70,7 @@ const menuOptions: MenuOption[] = [
     id: 2,
     icon: 'icon-back',
     label: '退出小圈',
-    action: () => {
+    action: async () => {
       console.log('执行操作: quit')
     },
     danger: true,
@@ -79,7 +79,7 @@ const menuOptions: MenuOption[] = [
     id: 3,
     icon: 'icon-error',
     label: '解散小圈',
-    action: () => {
+    action: async () => {
       console.log('执行操作: dissolve')
     },
     danger: true,
