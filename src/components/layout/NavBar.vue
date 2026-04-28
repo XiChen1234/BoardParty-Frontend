@@ -1,25 +1,32 @@
 <script setup lang="ts">
 import { useRouter, useRoute } from 'vue-router'
 import { computed } from 'vue'
+import { useUserStore } from '@/store/userStore'
 
 const router = useRouter()
 const route = useRoute()
-
-const defaultTitle = '希晨er的桌游小圈'
+const userStore = useUserStore()
 
 const isTabPage = computed(() => {
   const tabRoutes = ['list', 'rank', 'group', 'profile']
   return tabRoutes.includes(route.name as string)
 })
 
+const defaultTitle = '桌游小圈'
+
 /**
  * 导航栏标题
  */
 const pageTitle = computed(() => {
-  if (isTabPage.value) {
-    return defaultTitle
+  if (!isTabPage.value) {
+    // 不是标签页，返回路由标题或默认标题
+    return route.meta.title as string || defaultTitle
   }
-  return (route.meta.title as string) || defaultTitle // 避免非tab页面没有title
+  // 标签页，根据用户是否登录，返回不同的标题
+  if (userStore.userInfo?.nickname) {
+    return `${userStore.userInfo.nickname}的桌游小圈`
+  }
+  return defaultTitle
 })
 
 /**
