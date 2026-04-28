@@ -13,14 +13,7 @@
  */
 
 import { onMounted, onUnmounted } from 'vue'
-
-export interface MenuOption {
-  id?: number
-  icon: string
-  label: string
-  danger?: boolean
-  action: () => void
-}
+import type { MenuOption } from '@/types/menuType'
 
 const props = withDefaults(
   defineProps<{

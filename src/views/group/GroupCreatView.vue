@@ -10,6 +10,7 @@ import { ResponseCode } from '@/types/responseCode'
 import { toast } from '@/utils/toast'
 import { ref, reactive, computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
+import type { CommonError } from '@/types/apiType'
 
 /**
  * 表单数据接口
@@ -26,14 +27,6 @@ interface FormData {
 interface FormErrors {
   name: string
   description: string
-}
-
-/**
- * API错误接口
- */
-interface ApiError {
-  code: number
-  message: string
 }
 
 /**
@@ -213,7 +206,7 @@ const handleSubmit = async () => {
      */
     router.push('/group')
   } catch (error) {
-    const err = error as ApiError
+    const err = error as CommonError
 
     /**
      * 根据错误码处理不同的错误提示

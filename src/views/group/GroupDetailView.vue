@@ -7,7 +7,7 @@ import { UserRole } from '@/types/groupType'
 import type { GroupDetail, GroupMember } from '@/types/groupType'
 import ContentLoading from '@/components/loading/ContentLoading.vue'
 import MoreMenu from '@/components/MoreMenu.vue'
-import type { MenuOption } from '@/components/MoreMenu.vue'
+import type { MenuOption } from '@/types/menuType'
 import type { CommonError } from '@/types/apiType'
 import { toast } from '@/utils/toast'
 
