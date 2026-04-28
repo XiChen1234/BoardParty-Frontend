@@ -10,6 +10,7 @@ import PunishmentView from '../views/PunishmentView.vue'
 import LoginView from '../views/LoginView.vue'
 
 import TempView from '../views/temp/TempView.vue'
+import GroupEditView from '@/views/group/GroupEditView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -65,6 +66,12 @@ const router = createRouter({
           name: 'group-create',
           component: GroupCreateView,
           meta: { title: '创建小圈' },
+        },
+        {
+          path: 'group/:id/edit',
+          name: 'group-edit',
+          component: GroupEditView,
+          meta: { title: '编辑小圈' },
         },
       ],
     },

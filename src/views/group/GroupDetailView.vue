@@ -55,7 +55,7 @@ const menuOptions = computed<MenuOption[]>(() => {
       icon: 'icon-edit',
       label: '编辑小圈',
       action: async () => {
-        console.log('执行操作: edit')
+        router.push(`/group/${groupId.value}/edit`)
       },
       danger: false,
     },
