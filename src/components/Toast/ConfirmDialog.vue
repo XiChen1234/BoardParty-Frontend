@@ -65,6 +65,13 @@ const { state, handleConfirm, handleCancel, handleOverlayClick } = useConfirmDia
 .confirm-actions {
   display: flex;
   gap: 12px;
+  justify-content: center;
+  width: 100%;
+}
+
+.confirm-actions :deep(.base-button) {
+  flex: 1;
+  max-width: 160px;
 }
 
 .confirm-enter-active,
