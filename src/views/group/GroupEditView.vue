@@ -163,7 +163,7 @@ const handleSave = async () => {
 
     toast.success('提交成功！')
 
-    router.push(`/group/${groupId.value}`)
+    router.back()
   } catch (error) {
     const err = error as CommonError
     toast.error(err.message || '提交失败，请重试')
