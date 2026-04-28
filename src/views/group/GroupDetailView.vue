@@ -17,18 +17,8 @@ const RoleTextMap: Record<UserRole, string> = {
   [UserRole.MEMBER]: '成员',
 }
 
-const RoleStyleMap: Record<UserRole, { background: string; color: string }> = {
-  [UserRole.CREATOR]: { background: 'var(--semantic-accent)', color: 'var(--semantic-text-inverse)' },
-  [UserRole.ADMIN]: { background: 'var(--semantic-primary)', color: 'var(--semantic-text-inverse)' },
-  [UserRole.MEMBER]: { background: 'var(--semantic-bg-soft)', color: 'var(--semantic-text-secondary)' },
-}
-
 function getRoleText(role: UserRole): string {
   return RoleTextMap[role] ?? '成员'
-}
-
-function getRoleTagStyle(role: UserRole) {
-  return RoleStyleMap[role]
 }
 
 const route = useRoute()
@@ -203,9 +193,8 @@ onMounted(async () => {
               <span v-else class="avatar-placeholder">{{ member.nickname.charAt(0) }}</span>
             </div>
             <span class="member-name">{{ member.nickname }}</span>
-            <span v-if="member.role === 0 || member.role === 1" class="role-tag" :style="getRoleTagStyle(member.role)">
-              {{ getRoleText(member.role) }}
-            </span>
+            <span v-if="member.role === UserRole.CREATOR" class="role-tag role-tag-creator">创建者</span>
+            <span v-else-if="member.role === UserRole.ADMIN" class="role-tag role-tag-admin">管理员</span>
             <span v-if="isCurrentUser(member)" class="self-tag">我</span>
           </div>
         </div>
@@ -455,6 +444,21 @@ onMounted(async () => {
   font-size: 12px;
   font-weight: 500;
   flex-shrink: 0;
+}
+
+.role-tag-creator {
+  background-color: var(--semantic-accent);
+  color: var(--semantic-text-inverse);
+}
+
+.role-tag-admin {
+  background-color: var(--semantic-primary);
+  color: var(--semantic-text-inverse);
+}
+
+.role-tag-member {
+  background-color: var(--semantic-bg-soft);
+  color: var(--semantic-text-secondary);
 }
 
 .self-tag {
