@@ -38,14 +38,33 @@ const showBack = computed(() => !isTabPage.value)
 // 拦截返回方法
 const back = useBackGuard().executeBack
 
+function resolveBackPath(backPath: string): string {
+  const params = route.params as Record<string, string | number>
+  return backPath.replace(/:(\w+)/g, (_, key) => {
+    return params[key]?.toString() || `:${key}`
+  })
+}
+
 /**
  * 返回上一页
  */
 const goBack = async () => {
   const canBack = await back()
-  if (canBack) {
-    router.back()
+  if (!canBack) return
+
+  const backPath = route.meta.backPath as string | undefined
+
+  if (backPath) {
+    const targetPath = resolveBackPath(backPath)
+    try {
+      await router.push(targetPath)
+    } catch {
+      router.push('/')
+    }
+    return
   }
+
+  router.back()
 }
 </script>
 
