@@ -16,6 +16,7 @@ export const ResponseCode = {
   GROUP_NOT_FOUND: { code: 4001, message: '小圈不存在' },
   GROUP_ALREADY_EXIST: { code: 4002, message: '小圈名称已存在' },
   GROUP_PERMISSION_DENIED: { code: 4003, message: '没有小圈权限' },
+  GROUP_OPERATION_ERROR: { code: 4004, message: '小圈操作失败' },
 
   GAME_NOT_FOUND: { code: 5001, message: '桌游不存在' },
   GAME_ALREADY_EXIST: { code: 5002, message: '桌游已存在' },

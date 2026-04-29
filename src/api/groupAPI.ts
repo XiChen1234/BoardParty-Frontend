@@ -1,5 +1,10 @@
 import request from '@/utils/request'
-import type { GroupListItem, GroupCreateRequest, GroupDetail } from '@/types/groupType'
+import type {
+  GroupListItem,
+  GroupCreateRequest,
+  GroupDetail,
+  GroupEditRequest,
+} from '@/types/groupType'
 
 /**
  * POST /group/create
@@ -28,4 +33,14 @@ export function getUserGroups(): Promise<GroupListItem[]> {
  */
 export function getGroupDetail(id: number): Promise<GroupDetail> {
   return request.get(`/groups/${id}`)
+}
+
+/**
+ * POST /groups/edit
+ * 编辑小圈
+ * @param data 小圈编辑信息（包含id）
+ * @returns 小圈详情
+ */
+export function editGroup(data: GroupEditRequest): Promise<GroupDetail> {
+  return request.post(`/groups/edit`, data)
 }

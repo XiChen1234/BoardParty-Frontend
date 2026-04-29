@@ -5,6 +5,8 @@ import { FormInput, BaseButton, ImageUploader } from '@/components/form'
 import { showConfirm } from '@/utils/confirm'
 import { toast } from '@/utils/toast'
 import { useBackGuard } from '@/store/backStore'
+import { getGroupDetail, editGroup } from '@/api/groupAPI'
+import ContentLoading from '@/components/loading/ContentLoading.vue'
 import type { CommonError } from '@/types/apiType'
 
 interface FormData {
@@ -46,6 +48,7 @@ const errors = reactive<FormErrors>({
 })
 
 const isSubmitting = ref(false)
+const isLoading = ref(false)
 const isNameTouched = ref(false)
 const isDescriptionTouched = ref(false)
 
@@ -116,14 +119,23 @@ watch(
 )
 
 const loadGroupData = async () => {
-  const mockData: FormData = {
-    name: '示例小圈',
-    description: '这是一个示例小圈的描述信息，用于测试编辑功能。',
-    avatarUrl: '',
+  isLoading.value = true
+  try {
+    const data = await getGroupDetail(groupId.value)
+    const mockData = {
+      name: data.name,
+      description: data.description || '',
+      avatarUrl: data.avatarUrl || '',
+    }
+    originalData.value = { ...mockData }
+    Object.assign(formData, mockData)
+  } catch (error) {
+    const err = error as CommonError
+    toast.error(err.message || '获取小圈信息失败')
+    router.back()
+  } finally {
+    isLoading.value = false
   }
-
-  originalData.value = { ...mockData }
-  Object.assign(formData, mockData)
 }
 
 const handleSave = async () => {
@@ -146,8 +158,6 @@ const handleSave = async () => {
   isSubmitting.value = true
 
   try {
-    await new Promise((resolve) => setTimeout(resolve, 500))
-
     const submitData = {
       id: groupId.value,
       name: formData.name.trim(),
@@ -155,9 +165,7 @@ const handleSave = async () => {
       description: formData.description.trim() || undefined,
     }
 
-    console.log('=== 小圈信息更新 ===')
-    console.log(JSON.stringify(submitData, null, 2))
-    console.log('===================')
+    await editGroup(submitData)
 
     originalData.value = { ...formData }
 
@@ -216,7 +224,8 @@ onUnmounted(() => {
 
 <template>
   <div class="group-edit">
-    <div class="group-edit__container">
+    <ContentLoading :show="isLoading" />
+    <div class="group-edit__container" v-if="!isLoading">
       <header class="group-edit__header">
         <h1 class="group-edit__title">编辑小圈</h1>
         <p class="group-edit__subtitle">修改小圈信息</p>

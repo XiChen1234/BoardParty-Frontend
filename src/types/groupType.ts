@@ -70,3 +70,13 @@ export interface GroupCreateRequest {
   avatarUrl?: string
   description?: string
 }
+
+/**
+ * 编辑小圈请求
+ */
+export interface GroupEditRequest {
+  id: number
+  name?: string
+  avatarUrl?: string
+  description?: string
+}
