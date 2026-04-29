@@ -2,7 +2,7 @@
 import { uploadImage } from '@/api/uploadAPI';
 import type { CommonError } from '@/types/apiType';
 import { toast } from '@/utils/toast';
-import { onUnmounted, ref } from 'vue';
+import { onUnmounted, ref, watch } from 'vue';
 
 type UploadStatus = 'empty' | 'loading' | 'success' | 'fail'
 const state = ref<UploadStatus>('empty')
@@ -11,21 +11,20 @@ const previewUrl = ref<string>('')
 const progress = ref(0)
 
 /**
- * 使用 defineModel 的 getter/setter 实现双向绑定
+ * 使用 defineModel 实现双向绑定
  * 当外部传入空值时，自动重置组件内部状态
  */
-const urlModel = defineModel<string>({
-  set(value) {
-    if (!value) {
-      if (previewUrl.value) {
-        URL.revokeObjectURL(previewUrl.value)
-        previewUrl.value = ''
-      }
-      state.value = 'empty'
-    }
-    return value
-  },
-})
+const urlModel = defineModel<string>()
+
+watch(() => urlModel.value, (newVal) => {
+  if (!newVal) {
+    state.value = 'empty'
+    previewUrl.value = ''
+  } else {
+    state.value = 'success'
+    previewUrl.value = newVal
+  }
+}, { immediate: true })
 
 // 绑定点击事件
 const handleClick = () => {
@@ -42,8 +41,8 @@ const handleChanged = async (e: Event) => {
     return
   }
 
-  if (previewUrl.value) {
-    URL.revokeObjectURL(previewUrl.value) // 释放旧的URL
+  if (previewUrl.value && previewUrl.value.startsWith('blob:')) {
+    URL.revokeObjectURL(previewUrl.value)
   }
   previewUrl.value = URL.createObjectURL(file)
 
@@ -52,20 +51,16 @@ const handleChanged = async (e: Event) => {
     progress.value = 0
 
     const url = await uploadImage(file, (percent) => {
-      console.log('progress:', percent)
       progress.value = percent
     })
 
     urlModel.value = url
     toast.success('上传成功')
-    state.value = 'success'
   } catch (error) {
     const e = error as CommonError
-    console.log(e)
     toast.error('上传失败：' + e.message)
     state.value = 'fail'
   } finally {
-    // 清空inputRef
     if (inputRef.value) {
       inputRef.value.value = ''
     }
@@ -74,21 +69,13 @@ const handleChanged = async (e: Event) => {
 
 // 删除图片
 const handleDelete = (e: MouseEvent) => {
-  // 阻止冒泡，否则会触发父级点击（重新选择文件）
   e.stopPropagation()
-
   urlModel.value = ''
-  previewUrl.value = ''
-  state.value = 'empty'
 }
 
 onUnmounted(() => {
-  if (previewUrl.value) {
+  if (previewUrl.value && previewUrl.value.startsWith('blob:')) {
     URL.revokeObjectURL(previewUrl.value)
-  }
-  previewUrl.value = ''
-  if (state.value === 'loading') {
-    state.value = 'empty'
   }
 })
 
@@ -97,12 +84,10 @@ onUnmounted(() => {
  * 用于父组件通过 ref 调用，确保状态完全重置
  */
 const reset = () => {
-  if (previewUrl.value) {
+  if (previewUrl.value && previewUrl.value.startsWith('blob:')) {
     URL.revokeObjectURL(previewUrl.value)
   }
   urlModel.value = ''
-  previewUrl.value = ''
-  state.value = 'empty'
 }
 
 defineExpose({

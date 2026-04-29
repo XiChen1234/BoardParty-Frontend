@@ -125,13 +125,14 @@ const loadGroupData = () => {
     router.back()
     return
   }
-  const mockData = {
+  originalData.value = {
     name: data.name,
     description: data.description || '',
     avatarUrl: data.avatarUrl || '',
   }
-  originalData.value = { ...mockData }
-  Object.assign(formData, mockData)
+  formData.name = data.name
+  formData.description = data.description || ''
+  formData.avatarUrl = data.avatarUrl || ''
 }
 
 const handleSave = async () => {
