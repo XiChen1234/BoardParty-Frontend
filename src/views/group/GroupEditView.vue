@@ -5,8 +5,8 @@ import { FormInput, BaseButton, ImageUploader } from '@/components/form'
 import { showConfirm } from '@/utils/confirm'
 import { toast } from '@/utils/toast'
 import { useBackGuard } from '@/store/backStore'
-import { getGroupDetail, editGroup } from '@/api/groupAPI'
-import ContentLoading from '@/components/loading/ContentLoading.vue'
+import { useGroupStore } from '@/store/groupStore'
+import { editGroup } from '@/api/groupAPI'
 import type { CommonError } from '@/types/apiType'
 
 interface FormData {
@@ -25,6 +25,7 @@ const DESCRIPTION_MAX_LENGTH = 500
 
 const route = useRoute()
 const router = useRouter()
+const groupStore = useGroupStore()
 
 const groupId = computed(() => Number(route.params.id))
 
@@ -48,7 +49,6 @@ const errors = reactive<FormErrors>({
 })
 
 const isSubmitting = ref(false)
-const isLoading = ref(false)
 const isNameTouched = ref(false)
 const isDescriptionTouched = ref(false)
 
@@ -118,24 +118,20 @@ watch(
   },
 )
 
-const loadGroupData = async () => {
-  isLoading.value = true
-  try {
-    const data = await getGroupDetail(groupId.value)
-    const mockData = {
-      name: data.name,
-      description: data.description || '',
-      avatarUrl: data.avatarUrl || '',
-    }
-    originalData.value = { ...mockData }
-    Object.assign(formData, mockData)
-  } catch (error) {
-    const err = error as CommonError
-    toast.error(err.message || '获取小圈信息失败')
+const loadGroupData = () => {
+  const data = groupStore.currentGroup
+  if (!data || data.id !== groupId.value) {
+    toast.error('小圈信息不存在')
     router.back()
-  } finally {
-    isLoading.value = false
+    return
   }
+  const mockData = {
+    name: data.name,
+    description: data.description || '',
+    avatarUrl: data.avatarUrl || '',
+  }
+  originalData.value = { ...mockData }
+  Object.assign(formData, mockData)
 }
 
 const handleSave = async () => {
@@ -165,13 +161,15 @@ const handleSave = async () => {
       description: formData.description.trim() || undefined,
     }
 
-    await editGroup(submitData)
+    const updatedData = await editGroup(submitData)
+
+    groupStore.currentGroup = updatedData
 
     originalData.value = { ...formData }
 
     toast.success('提交成功！')
 
-    router.back()
+    router.push(`/group/${groupId.value}`)
   } catch (error) {
     const err = error as CommonError
     toast.error(err.message || '提交失败，请重试')
@@ -224,8 +222,7 @@ onUnmounted(() => {
 
 <template>
   <div class="group-edit">
-    <ContentLoading :show="isLoading" />
-    <div class="group-edit__container" v-if="!isLoading">
+    <div class="group-edit__container">
       <header class="group-edit__header">
         <h1 class="group-edit__title">编辑小圈</h1>
         <p class="group-edit__subtitle">修改小圈信息</p>
