@@ -1,15 +1,16 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { getGroupDetail } from '@/api/groupAPI'
+import { useGroupStore } from '@/store/groupStore'
 import { useUserStore } from '@/store/userStore'
 import { UserRole } from '@/types/groupType'
-import type { GroupDetail, GroupMember } from '@/types/groupType'
+import type { GroupMember } from '@/types/groupType'
 import ContentLoading from '@/components/loading/ContentLoading.vue'
 import MoreMenu from '@/components/MoreMenu.vue'
 import type { MenuOption } from '@/types/menuType'
 import type { CommonError } from '@/types/apiType'
 import { toast } from '@/utils/toast'
+import { nextTick } from 'vue'
 
 const RoleTextMap: Record<UserRole, string> = {
   [UserRole.CREATOR]: '创建者',
@@ -24,11 +25,10 @@ function getRoleText(role: UserRole): string {
 const route = useRoute()
 const router = useRouter()
 const userStore = useUserStore()
+const groupStore = useGroupStore()
 
 const groupId = computed(() => Number(route.params.id))
 
-const groupDetail = ref<GroupDetail | null>(null)
-const loading = ref(false)
 const descExpanded = ref(false)
 const descRef = ref<HTMLElement | null>(null)
 const descOverflow = ref(false)
@@ -36,9 +36,9 @@ const descOverflow = ref(false)
 const currentUserId = computed(() => userStore.userInfo?.id)
 
 const sortedMemberList = computed(() => {
-  if (!groupDetail.value?.memberList) return []
+  if (!groupStore.currentGroup?.memberList) return []
 
-  return [...groupDetail.value.memberList].sort((a, b) => a.role - b.role)
+  return [...groupStore.currentGroup.memberList].sort((a, b) => a.role - b.role)
 })
 
 function isCurrentUser(member: GroupMember): boolean {
@@ -47,8 +47,8 @@ function isCurrentUser(member: GroupMember): boolean {
 
 const menuOpen = ref(false)
 const menuOptions = computed<MenuOption[]>(() => {
-  if (!groupDetail.value) return []
-  const ability = getAbility(groupDetail.value.userRole)
+  if (!groupStore.currentGroup) return []
+  const ability = getAbility(groupStore.currentGroup.userRole)
   const all: MenuOption[] = [
     {
       id: 1,
@@ -125,45 +125,43 @@ function goToRank() {
 onMounted(async () => {
   if (!groupId.value) return
 
-  loading.value = true
   try {
-    const data = await getGroupDetail(groupId.value)
-    groupDetail.value = data
+    await groupStore.fetchGroupDetail(groupId.value)
+    await nextTick()
+    checkDescOverflow()
   } catch (error) {
     const e = error as CommonError
     toast.error(e.message || '获取小圈详情失败')
-  } finally {
-    loading.value = false
   }
-  setTimeout(checkDescOverflow, 100)
 })
 </script>
 
 <template>
   <div class="group-detail-page">
-    <ContentLoading :show="loading" />
+    <ContentLoading :show="groupStore.loading" />
 
-    <template v-if="groupDetail">
+    <template v-if="groupStore.currentGroup">
       <div class="group-info">
         <div class="info-row">
           <div class="group-avatar">
-            <img v-if="groupDetail.avatarUrl" :src="groupDetail.avatarUrl" :alt="groupDetail.name" />
-            <span v-else class="avatar-placeholder">{{ groupDetail.name.charAt(0) }}</span>
+            <img v-if="groupStore.currentGroup.avatarUrl" :src="groupStore.currentGroup.avatarUrl"
+              :alt="groupStore.currentGroup.name" />
+            <span v-else class="avatar-placeholder">{{ groupStore.currentGroup.name.charAt(0) }}</span>
           </div>
           <div class="group-header-info">
-            <h1 class="group-name">{{ groupDetail.name }}</h1>
+            <h1 class="group-name">{{ groupStore.currentGroup.name }}</h1>
             <div class="group-meta">
-              <span>{{ groupDetail.memberCount }}人</span>
+              <span>{{ groupStore.currentGroup.memberCount }}人</span>
               <span class="dot">·</span>
-              <span>我的身份：{{ getRoleText(groupDetail.userRole) }}</span>
+              <span>我的身份：{{ getRoleText(groupStore.currentGroup.userRole) }}</span>
             </div>
           </div>
           <MoreMenu v-model="menuOpen" :options="menuOptions" />
         </div>
 
-        <div class="group-desc-wrapper" v-if="groupDetail.description">
+        <div class="group-desc-wrapper" v-if="groupStore.currentGroup.description">
           <p :class="['group-desc', { expanded: descExpanded }]" ref="descRef">
-            {{ groupDetail.description }}
+            {{ groupStore.currentGroup.description }}
           </p>
           <span v-if="descOverflow" class="desc-toggle" @click="toggleDesc">
             {{ descExpanded ? '收起' : '展开' }}
@@ -183,7 +181,7 @@ onMounted(async () => {
       <div class="member-section">
         <div class="section-header">
           <span class="section-title">成员</span>
-          <span class="section-count">{{ groupDetail.memberCount }}</span>
+          <span class="section-count">{{ groupStore.currentGroup.memberCount }}</span>
         </div>
 
         <div class="member-list">
@@ -200,7 +198,7 @@ onMounted(async () => {
         </div>
       </div>
 
-      <div class="join-time">加入时间：{{ groupDetail.joinTime }}</div>
+      <div class="join-time">加入时间：{{ groupStore.currentGroup.joinTime }}</div>
     </template>
   </div>
 </template>
